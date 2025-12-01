@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>انتخاب صندلی — سالن استاد محمدرضا شفیعی کدکنی</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Gozartikney</div>
+  <nav class="nav">
+    <a href="index.html">خانه</a>
+    <a href="events.html">رویدادها</a>
+    <a href="music.html">موزیک</a>
+    <a href="articles.html">مقالات</a>
+    <a href="seat-map.html">انتخاب صندلی</a>
+    <a href="cart.html">سبد خرید (<span id="cart-count">0</span>)</a>
+  </nav>
+  <button id="mobileMenuBtn" class="menuBtn">☰</button>
+</header>
+
+<main class="container">
+  <h2 class="page-title">سالن استاد محمدرضا شفیعی کدکنی — انتخاب صندلی</h2>
+  <div id="map" class="seat-map"></div>
+  <div class="panel">
+    <div>صندلی‌های انتخاب‌شده: <span id="count">0</span></div>
+    <div>قیمت هر صندلی: <strong id="price">200000</strong> تومان</div>
+    <div style="margin-top:10px"><button id="addToCart" class="btn" disabled>افزودن به سبد خرید</button></div>
+  </div>
+</main>
+
+<footer class="footer">© Gozartikney — پیش‌نمایش</footer>
+<script src="assets/seatmap.js"></script>
+<script>
+document.getElementById('mobileMenuBtn').addEventListener('click', ()=>{
+  document.querySelector('.nav').classList.toggle('open');
+});
+function updateCartCount(){ 
+  const cart = JSON.parse(localStorage.getItem('goz_cart')||'[]');
+  document.querySelectorAll('#cart-count').forEach(el=>el.innerText = cart.length);
+}
+updateCartCount();
+window.addEventListener('storage', updateCartCount);
+</script>
+</body>
+</html>

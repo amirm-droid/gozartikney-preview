@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gozartikney — فروش بلیت</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Gozartikney</div>
+  <nav class="nav">
+    <a href="index.html">خانه</a>
+    <a href="events.html">رویدادها</a>
+    <a href="music.html">موزیک</a>
+    <a href="articles.html">مقالات</a>
+    <a href="seat-map.html">انتخاب صندلی</a>
+    <a href="cart.html">سبد خرید (<span id="cart-count">0</span>)</a>
+  </nav>
+  <button id="mobileMenuBtn" class="menuBtn">☰</button>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>پلتفرم فروش بلیت — Gozartikney</h1>
+    <p>پیش‌نمایش تولیدی برای تست عملکرد و رابط کاربری. این نسخه استاتیک است و پرداخت شبیه‌سازی شده.</p>
+    <p><a class="btn" href="events.html">مشاهده رویدادها</a></p>
+  </section>
+
+  <section class="cards" id="home-events">
+    <!-- filled by events.js -->
+  </section>
+</main>
+
+<footer class="footer">© Gozartikney — پیش‌نمایش</footer>
+
+<script src="assets/events.js"></script>
+<script>
+document.getElementById('mobileMenuBtn').addEventListener('click', ()=>{
+  document.querySelector('.nav').classList.toggle('open');
+});
+function updateCartCount(){ 
+  const cart = JSON.parse(localStorage.getItem('goz_cart')||'[]');
+  document.getElementById('cart-count').innerText = cart.length;
+}
+updateCartCount();
+window.addEventListener('storage', updateCartCount);
+</script>
+</body>
+</html>

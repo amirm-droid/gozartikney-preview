@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>موزیک — Gozartikney</title><link rel="stylesheet" href="assets/styles.css"></head>
+<body>
+<header class="topbar">
+  <div class="brand">Gozartikney</div>
+  <nav class="nav">
+    <a href="index.html">خانه</a>
+    <a href="events.html">رویدادها</a>
+    <a href="music.html">موزیک</a>
+    <a href="articles.html">مقالات</a>
+    <a href="seat-map.html">انتخاب صندلی</a>
+  </nav>
+  <button id="mobileMenuBtn" class="menuBtn">☰</button>
+</header>
+<main class="container">
+  <h2 class="page-title">موزیک‌ها</h2>
+  <div class="cards">
+    <div class="card music-card">
+      <img src="https://picsum.photos/500/250?6" alt="m1">
+      <h3>قطعهٔ اجرا</h3>
+      <audio controls preload="none">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+  </div>
+</main>
+<footer class="footer">© Gozartikney — پیش‌نمایش</footer>
+<script>
+document.getElementById('mobileMenuBtn').addEventListener('click', ()=>{
+  document.querySelector('.nav').classList.toggle('open');
+});
+</script>
+</body>
+</html>
